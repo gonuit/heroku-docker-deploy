@@ -1,5 +1,19 @@
 # Heroku Docker Deploy - GitHub Action
 
+> [!WARNING]
+> **Unmaintained and archived.** I no longer maintain this action and won't respond to issues or PRs. It still targets `node12`, and `ubuntu-latest` runners no longer ship the Heroku CLI.
+>
+> Run the commands directly instead:
+>
+> ```yml
+> - run: curl https://cli-assets.heroku.com/install.sh | sh
+> - run: heroku container:login
+>   env: { HEROKU_API_KEY: "${{ secrets.HEROKU_API_KEY }}" }
+> - run: docker build -t registry.heroku.com/APP_NAME/web . && docker push registry.heroku.com/APP_NAME/web
+> - run: heroku container:release web --app APP_NAME
+>   env: { HEROKU_API_KEY: "${{ secrets.HEROKU_API_KEY }}" }
+> ```
+
 Build, Push and Release a Docker container to Heroku 🚀.
   
 ## Getting started
